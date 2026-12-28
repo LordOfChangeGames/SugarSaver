@@ -6,7 +6,7 @@ Lite mode maintains the `visited()` functionality in the Story. This results in 
 
 ## Installation:
 1) Copy paste the SugarSaver.js file into the Story JavaScript passage.
-2) Add the SugarSaverWidget code in the
+2) Add the SugarSaverWidget code in a `widget` tagged passage
 3) Call the `<<SugarSaver>>` macro in the `StoryCaption` passage
 
 ## General Information:

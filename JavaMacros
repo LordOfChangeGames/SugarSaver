@@ -1,0 +1,16 @@
+// Fix indexOf part, double check tags
+
+<<script>>
+/*Alternate visited functions*/
+  setup.visits(passage) => {
+    let val = 0;
+    for (i = 0; i < State.expiry.length; i++) {
+      if(State.expiry[i] == this.args[0]) {
+        val++
+      };
+    };
+    let val2 = State.variables.sugarSaver.visit.indexOf(passage);
+    val+=val2.amount
+    return val;
+  }
+<</script>>

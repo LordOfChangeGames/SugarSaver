@@ -1,0 +1,37 @@
+/*This does not currently support seemless transition from old saves to normal usage of SugarSaver, please keep lite mode on if you want to keep backwards compatiblity for now*/
+
+// Fix indexOf part, double check tags
+
+<<nobr>>
+  <<widget "SugarSaver">>
+    <<script>>
+      /*Ensures the code won't delete anything in the History that can be accessed by the Player*/
+      if (State.expiry.length > Config.history.maxStates) {
+        let startPlace = State.expiry.length-(Config.history.maxStates.length+1);
+        for (i = State.expiry.length-2; i >= 0; i--) {
+          if (tags(State.expiry[i]).includes('ignoreSugarSaver')) {
+            break;
+          }
+          else {
+            startPlace--
+            continue;
+          }
+        };
+        /*Prevents triggering if there are no fallback points*/
+        if (startPlace > 0) {
+          for (i = startPlace; i > Config.history.length; i--) {
+            if((tags.(!State.expiry[i]).includes('ignoreSugarSaver') && !setup.sugarSaver.lite) || (tags.(State.expiry[i]).includes('ignoreSugarSaver') && setup.SugarSaver.lite)) {
+              if(State.expiry[i].includes('visit') && !setup.sugarSaver.lite && State.variables.sugarSaver.visits.indexOf(State.expiry[i]) = -1) {
+                State.variables.SugarSaver.push({id: State.expiry[i], qt: 1})
+              }
+              else if(State.expiry[i].includes('visit') && !setup.sugarSaver.lite && State.variables.sugarSaver.visits.indexOf(State.expiry[i]) = -1) {
+                State.variables.SugarSaver[State.variables.SugarSaver.indexOf(State.expiry[i])].qt++
+              }
+              State.expiry.splice(i, 1);
+            };
+          }
+        }
+      }
+    <</script>>
+  <</widget>>
+<</nobr>>
